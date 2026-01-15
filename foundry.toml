@@ -1,0 +1,31 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+
+bytecode_hash = "none"
+auto_detect_remappings = false
+cbor_metadata = false
+sparse_mode = false
+
+optimizer = true
+via_ir = true
+optimizer_runs = 1_000_000
+evm_version = "cancun"
+
+# Network configurations
+[rpc_endpoints]
+mantle = "${MANTLE_RPC_URL}"
+mantle_testnet = "${MANTLE_TESTNET_RPC_URL:-https://rpc.testnet.mantle.xyz}"
+
+# Mantle Mainnet
+[profile.mantle]
+chain_id = 5000
+rpc_url = "${MANTLE_RPC_URL:-https://rpc.mantle.xyz}"
+
+# Mantle Testnet
+[profile.mantle_testnet]
+chain_id = 5001
+rpc_url = "${MANTLE_TESTNET_RPC_URL:-https://rpc.testnet.mantle.xyz}"
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
